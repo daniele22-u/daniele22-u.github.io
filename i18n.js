@@ -15,7 +15,7 @@ window.I18N_IT = {
   'nav.contact': 'Contatti',
 
   'status.role': 'Ingegnere biomedico, MSc · Milano',
-  'status.avail': 'Disponibile da nov 2026',
+  'status.avail': 'Disponibile ora',
   'status.cta': 'Scrivimi',
 
   'hero.sub': 'Laurea magistrale in Ingegneria Biomedica — Politecnico di Milano · laureato a ott 2026 · 110/110',
@@ -118,14 +118,14 @@ window.I18N_IT = {
   'path.hhe.d': 'Progetto di laboratorio · apr – giu 2026',
   'path.hhe.x': 'Analisi di dati ambientali e dashboard interattiva con mappe sui rifiuti marini lungo la costa sarda.',
   'path.next.t': 'Disponibile',
-  'path.next.d': 'Da novembre 2026',
+  'path.next.d': 'Da subito',
   'path.next.x': 'Aperto a nuove opportunità ora che mi sono laureato. <a href="#contact">Scrivimi →</a>',
   'path.lang': 'Lingue',
   'path.lang.v': 'Italiano (madrelingua) · Inglese C1, IELTS Academic · Spagnolo A2',
   'path.cert': 'Certificazioni',
 
   'contact.avail': 'Disponibilità',
-  'contact.from': 'Disponibile da novembre 2026',
+  'contact.from': 'Disponibile da subito',
   'contact.where': 'Milano / Remoto / UTC+1',
   'contact.cv': 'Scarica il CV (PDF)',
 
