@@ -27,41 +27,6 @@
     themeListeners.forEach(fn => fn());
   });
 
-  /* ---------- tagline che si scrive da sola ---------- */
-  const typed = document.querySelector('.typed');
-  if (typed) {
-    const words = typed.dataset.words.split('|');
-    let w = 0, i = 0, del = false;
-    const tick = () => {
-      const word = words[w];
-      typed.textContent = word.slice(0, i);
-      if (!del && i === word.length) { del = true; return setTimeout(tick, 1800); }
-      if (del && i === 0) { del = false; w = (w + 1) % words.length; }
-      i += del ? -1 : 1;
-      setTimeout(tick, del ? 40 : 90);
-    };
-    if (reduceMotion) typed.textContent = words[0]; else tick();
-  }
-
-  /* ---------- freccia "scorri": sparisce appena si inizia a scorrere ---------- */
-  const cue = document.querySelector('.scroll-cue');
-  if (cue) {
-    const onScroll = () => cue.classList.toggle('gone', window.scrollY > 40);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-
-  /* ---------- orologio ---------- */
-  const clock = document.getElementById('clock');
-  const stamp = document.getElementById('stamp');
-  const t0 = performance.now();
-  const pad = (n, l = 2) => String(n).padStart(l, '0');
-  setInterval(() => {
-    const ms = performance.now() - t0;
-    if (clock) clock.textContent = `${pad(Math.floor(ms / 3.6e6))}:${pad(Math.floor(ms / 6e4) % 60)}:${pad(Math.floor(ms / 1000) % 60)}.${pad(Math.floor(ms) % 1000, 3)}`;
-    if (stamp) stamp.textContent = new Date().toISOString().replace('T', ' ').slice(0, 19) + 'Z';
-  }, reduceMotion ? 1000 : 47);
-
   /* ---------- utilità canvas ---------- */
   function fitCanvas(cv) {
     const r = cv.getBoundingClientRect();
@@ -106,12 +71,20 @@
     };
   }
 
-  /* ---------- HERO: tracciato EEG multicanale ---------- */
+  /* ---------- HERO: media dei trial ----------
+     Ogni canale = risposta evocata + rumore/√n. Scorrendo, n sale da 1 a 128: il rumore
+     si abbassa, i canali convergono e resta la risposta pulita (N1, P2, P3).
+     Il progresso (0–1) arriva da assets/js/home.js con window.heroProgress(p). */
   const eeg = document.getElementById('eeg');
   if (eeg) {
-    const LABELS = ['Fp1','F3','C3','Pz','C4','F4','O2'];
+    const LABELS = ['Fp1', 'F3', 'C3', 'Pz', 'C4', 'F4', 'O2'];
     const sigs = LABELS.map((_, i) => makeChannel(i + 1));
-    let S = fitCanvas(eeg);
+    const trials = document.getElementById('trials');
+    const bell = (x, mu, s) => Math.exp(-((x - mu) * (x - mu)) / (2 * s * s));
+    const evoked = (s) => -0.75 * bell(s, 0.1, 0.018) + 0.6 * bell(s, 0.19, 0.026) - 0.28 * bell(s, 0.255, 0.02) + 1.25 * bell(s, 0.36, 0.055);
+    const PEAKS = [['N1', 0.1], ['P2', 0.19], ['P3', 0.36]];
+    const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+    let S = fitCanvas(eeg), p = reduceMotion ? 1 : 0;
     const mouse = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4 };
     eeg.parentElement.addEventListener('pointermove', (e) => {
       const r = eeg.getBoundingClientRect();
@@ -124,60 +97,66 @@
       ctx.clearRect(0, 0, w, h);
       mouse.x += (mouse.tx - mouse.x) * 0.12;
       mouse.y += (mouse.ty - mouse.y) * 0.12;
+      const small = w < 600;
+      const n = small ? 5 : LABELS.length;
+      const count = Math.round(Math.pow(2, 7 * smooth(0, 0.7, p)));
+      const noise = 1 / Math.sqrt(count);
+      const merge = smooth(0.35, 0.9, p);
+      const top = small ? 36 : 44, gap = (h - top * 2) / (n - 1), mid = h * 0.56;
+      const left = small ? 44 : 72, step = small ? 3 : 2;
+      const pxPerSec = (w - left) / (small ? 2.5 : 5);     // rumore: secondi che scorrono
+      const X = (s) => left + (s + 0.2) * (w - left);      // epoca: da -0,2 a 0,8 s
+      const amp = gap * 0.19;
+      const evokedAmp = amp * 0.9 + (h * 0.26 - amp * 0.9) * merge;
 
-      const n = w < 600 ? 5 : LABELS.length;
-      const top = 24, bottom = 40;
-      const gap = (h - top - bottom) / (n - 1);
-      const left = w < 600 ? 44 : 64;
-      const step = w < 600 ? 3 : 2;
-      const amp = gap * 0.42;
-      const WINDOW = w < 600 ? 2.5 : 5; // secondi visibili
-
-      // griglia temporale (1 s)
-      ctx.strokeStyle = colors['line-soft'];
-      ctx.lineWidth = 1;
-      const pxPerSec = (w - left) / WINDOW;
-      const off = (t % 1) * pxPerSec;
-      for (let x = w - off; x > left; x -= pxPerSec) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-      }
-
-      ctx.font = `10px "JetBrains Mono", monospace`;
+      // stimolo a t = 0 e scala dei tempi, visibili quando la media prende forma
+      ctx.font = '12px "JetBrains Mono", monospace';
       ctx.textBaseline = 'middle';
-      for (let c = 0; c < n; c++) {
-        const y0 = top + c * gap;
-        const sig = sigs[c];
+      ctx.lineWidth = 1;
+      if (merge > 0) {
+        ctx.globalAlpha = merge;
+        ctx.strokeStyle = colors.line;
+        ctx.beginPath(); ctx.moveTo(X(0), top); ctx.lineTo(X(0), h - 24); ctx.stroke();
         ctx.fillStyle = colors['fg-dim'];
-        ctx.fillText(LABELS[c].toUpperCase(), 14, y0);
+        ctx.textAlign = 'center';
+        for (const ms of small ? [0, 300, 600] : [0, 200, 400, 600]) ctx.fillText(ms + ' ms', X(ms / 1000), h - 10);
+      }
+      ctx.textAlign = 'left';
+      for (let c = 0; c < n; c++) {
+        const y0 = (top + c * gap) * (1 - merge) + mid * merge;
+        const lead = c === (n - 1) >> 1;
+        ctx.globalAlpha = 1 - merge;
+        ctx.fillStyle = colors['fg-dim'];
+        ctx.fillText(LABELS[c], small ? 12 : 24, y0);
         ctx.beginPath();
         for (let x = left; x <= w; x += step) {
-          const tau = t - (w - x) / pxPerSec;
           const dx = x - mouse.x, dy = y0 - mouse.y;
           // il cursore agisce come uno stimolo: aumenta l'ampiezza localmente
           const g = 1 + 2.4 * Math.exp(-(dx * dx) / 9000 - (dy * dy) / 2600);
-          const y = y0 + sig(tau) * amp * 0.45 * g;
+          const y = y0 + sigs[c](t - (w - x) / pxPerSec) * amp * g * noise - evoked((x - left) / (w - left) - 0.2) * evokedAmp;
           if (x === left) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
+        ctx.globalAlpha = lead ? 1 : 1 - merge * 0.75;
         ctx.strokeStyle = colors.trace;
         ctx.lineWidth = 1;
         ctx.stroke();
+        if (lead && merge > 0) { ctx.globalAlpha = merge; ctx.strokeStyle = colors.accent; ctx.lineWidth = 1 + merge * 1.5; ctx.stroke(); }
       }
-      // fade sul bordo destro, dove “arriva” il segnale
-      const grad = ctx.createLinearGradient(w - 80, 0, w, 0);
-      grad.addColorStop(0, 'transparent'); grad.addColorStop(1, colors.bg);
-      ctx.fillStyle = grad; ctx.fillRect(w - 80, 0, 80, h);
+      const tag = smooth(0.82, 1, p);
+      if (tag > 0) {
+        ctx.globalAlpha = tag;
+        ctx.fillStyle = colors.fg;
+        ctx.textAlign = 'center';
+        for (const [name, s] of PEAKS) { const v = evoked(s); ctx.fillText(name, X(s), mid - v * evokedAmp + (v > 0 ? -20 : 20)); }
+        ctx.textAlign = 'left';
+      }
+      ctx.globalAlpha = 1;
+      if (trials) trials.textContent = count;
     };
     const redraw = animateWhenVisible(eeg, draw);
+    window.heroProgress = (v) => { p = v; };
     window.addEventListener('resize', () => { S = fitCanvas(eeg); redraw(); });
     themeListeners.push(redraw);
-  }
-
-  /* ---------- ABOUT: reveal ---------- */
-  const card = document.querySelector('.about-card');
-  if (card) {
-    new IntersectionObserver(([e], obs) => {
-      if (e.isIntersecting) { card.classList.add('in'); obs.disconnect(); }
-    }, { threshold: 0.2 }).observe(card);
   }
 
   /* ---------- PATH: timeline con traccia e marker ---------- */
@@ -246,8 +225,9 @@
     // marker vicini: il secondo scende di una riga
     const now = document.createElement('div');
     now.className = 'tl-now';
-    now.style.setProperty('--x', X(2026 + 9.5 / 12));
-    now.innerHTML = '<span>NOW</span>';
+    const d = new Date();
+    now.style.setProperty('--x', Math.min(1, X(d.getFullYear() + (d.getMonth() + d.getDate() / 31) / 12)));
+    now.innerHTML = '<span data-now></span>';
     tl.appendChild(now);
 
     const layoutMarkers = () => {
@@ -423,7 +403,7 @@
       }
       ctx.lineWidth = 1;
       ctx.fillStyle = colors['fg-dim'];
-      ctx.font = '9px "JetBrains Mono", monospace';
+      ctx.font = '11px "JetBrains Mono", monospace';
       ctx.fillText('HR', w - lx + 12, 18);
       ctx.fillText('SpO₂', w - lx + 12, h * 0.62);
       ctx.fillStyle = colors.fg;
@@ -469,8 +449,8 @@
       const r = rng(Math.floor(t * 1.5) + 3);
       for (let k = 0; k < 5; k++) ctx.fillRect(r() * w, h * 0.2 + r() * h * 0.6, 20 + r() * 70, 8);
       ctx.fillStyle = colors['fg-dim'];
-      ctx.font = '10px "JetBrains Mono", monospace';
-      ctx.fillText('NO SIGNAL // REDACTED', 12, 18);
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.fillText('NDA', 12, 18);
     },
     // onde lente + spindle
     sleep(ctx, w, h, t) {
@@ -489,7 +469,7 @@
     eeg(ctx, w, h, t) {
       const stages = ['W', 'R', 'N1', 'N2', 'N3'];
       const pad = 20, lane = (h - pad * 2) / (stages.length - 1);
-      ctx.font = '9px "JetBrains Mono", monospace';
+      ctx.font = '11px "JetBrains Mono", monospace';
       ctx.fillStyle = colors['fg-dim'];
       stages.forEach((s, k) => ctx.fillText(s, 8, pad + k * lane + 3));
       ctx.strokeStyle = colors.trace;
@@ -554,24 +534,45 @@
     themeListeners.push(redraw);
   });
 
+  /* righe dei progetti: la traccia è ferma e riparte solo quando la riga è attiva
+     (puntatore o tastiera; su touch, quando è al centro dello schermo). La tesi resta sempre viva. */
+  const canHover = window.matchMedia('(hover: hover)').matches;
   document.querySelectorAll('.ch').forEach(ch => {
     const cv = ch.querySelector('.ch-wave');
     const fn = WAVES[ch.dataset.wave];
     if (!cv || !fn) return;
-    let S = null;   // dimensionato solo quando la card entra nello schermo (evita reflow all'avvio)
-    const draw = (t) => { if (!S) S = fitCanvas(cv); S.ctx.clearRect(0, 0, S.w, S.h); fn(S.ctx, S.w, S.h, t); };
-    const redraw = animateWhenVisible(cv, draw);
-    window.addEventListener('resize', () => { S = null; redraw(); });
-    themeListeners.push(redraw);
-
-    // leggera inclinazione 3D al passaggio del mouse
-    if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
-      ch.addEventListener('pointermove', (e) => {
-        const r = ch.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-        ch.style.transform = `perspective(900px) rotateY(${px * 5}deg) rotateX(${-py * 5}deg)`;
-      });
-      ch.addEventListener('pointerleave', () => { ch.style.transform = ''; });
+    const lead = ch.classList.contains('ch-lead');
+    let S = null, clock = 3, speed = 0, active = false, last = 0, raf = 0;
+    const draw = () => {
+      if (!S) S = fitCanvas(cv);
+      S.ctx.clearRect(0, 0, S.w, S.h);
+      const keep = colors.trace;
+      if (active && !lead) colors.trace = colors.accent;
+      fn(S.ctx, S.w, S.h, clock);
+      colors.trace = keep;
+    };
+    const loop = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      speed += ((active ? 1 : 0) - speed) * Math.min(1, dt * 5);
+      clock += dt * speed;
+      draw();
+      raf = active || speed > 0.02 ? requestAnimationFrame(loop) : 0;
+    };
+    const set = (on) => {
+      active = on;
+      if (reduceMotion) { if (S) draw(); return; }
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
+    };
+    new IntersectionObserver(([e], obs) => { if (e.isIntersecting) { draw(); obs.disconnect(); } }, { rootMargin: '200px' }).observe(ch);
+    if (lead || !canHover) {
+      new IntersectionObserver(([e]) => set(e.isIntersecting), { rootMargin: lead ? '0px' : '-45% 0px -45% 0px' }).observe(ch);
+    } else {
+      ch.addEventListener('pointerenter', () => set(true));
+      ch.addEventListener('pointerleave', () => set(ch.contains(document.activeElement) && document.activeElement.matches(':focus-visible')));
+      ch.addEventListener('focusin', () => set(true));
+      ch.addEventListener('focusout', () => set(ch.matches(':hover')));
     }
+    window.addEventListener('resize', () => { if (!S) return; S = null; draw(); });
+    themeListeners.push(() => { if (S) draw(); });
   });
 })();
