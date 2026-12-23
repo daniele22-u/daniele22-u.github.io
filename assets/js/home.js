@@ -59,26 +59,6 @@ if (!calm) {
     go();
   }
 
-  /* ---------- ritratto: otto strisce fuori fase che si sincronizzano ---------- */
-  const frame = $('.portrait-frame'), img = $('img', frame);
-  const N = 8;
-  const strips = Array.from({ length: N }, (_, i) => {
-    const s = document.createElement('div');
-    s.className = 'strip';
-    s.setAttribute('aria-hidden', 'true');
-    s.style.cssText = `top:${i * 100 / N}%;height:${100 / N + 0.2}%;background-image:url(${img.getAttribute('src')});background-position:0 ${i * 100 / (N - 1)}%;transform:translateX(${i % 2 ? 101 : -101}%)`;
-    return frame.appendChild(s);
-  });
-  img.style.opacity = 0;
-  inView(frame, () => {
-    const show = () => anime(strips, {
-      x: (_, i) => [i % 2 ? '101%' : '-101%', '0%'],
-      duration: 1100, delay: stagger(55), ease: 'out(4)',
-      onComplete: () => { img.style.opacity = ''; strips.forEach(s => s.remove()); },
-    });
-    img.decode().then(show, show);
-  }, { amount: 0.35 });
-
   /* ---------- progetti: ogni traccia si registra da sinistra a destra ---------- */
   $$('.ch:not(.ch-lead) .ch-wave').forEach(cv => {
     cv.style.clipPath = 'inset(0 100% 0 0)';

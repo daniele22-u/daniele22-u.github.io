@@ -20,9 +20,6 @@ window.I18N_IT = {
   'hero.sim': 'EEG simulato',
   'hero.work': 'Guarda i progetti',
 
-  'about.alt': 'Daniele Uras in un’aula universitaria, sorride con libri e portatile sotto braccio',
-  'about.cap': 'Laurea, Politecnico di Milano',
-
   'about.p1': 'Sono un ingegnere biomedico e lavoro dove i segnali incontrano il machine learning. Ho fatto la triennale all’Università di Cagliari e mi sono laureato a ottobre 2026 in Ingegneria Biomedica (indirizzo bioinformatica) al Politecnico di Milano, con votazione 110/110.',
   'about.p2': 'Quasi tutto il mio lavoro parte da una registrazione fisiologica rumorosa — un EEG, un flusso di parametri vitali, una pedana di pressione, un volume di risonanza — e finisce con un modello che deve darle un senso. Mi piace seguire tutta la catena: definire il problema, pulire i dati, costruire e validare il modello, fino al momento in cui una pipeline ti dice finalmente qualcosa di vero.',
   'about.p3': 'La mia tesi magistrale riguardava il deep learning per la decodifica EEG. Fuori dal laboratorio sono rappresentante degli studenti dal 2023, prima a Cagliari e poi al PoliMi, perché mi interessa come funziona l’università per chi la vive.',
@@ -143,7 +140,6 @@ window.I18N_IT = {
   nodes.forEach(n => { EN[n.dataset.i18n] = n.innerHTML; });
   // righe meta dei progetti: in italiano traduco solo mesi e città
   const metas = [...document.querySelectorAll('.ch-meta')].map(n => [n, n.innerHTML]);
-  const alts = [...document.querySelectorAll('[data-i18n-alt]')].map(n => [n, n.alt]);
   const MONTHS = { Jan: 'gen', Feb: 'feb', Mar: 'mar', Apr: 'apr', May: 'mag', Jun: 'giu', Jul: 'lug', Aug: 'ago', Sept: 'set', Oct: 'ott', Nov: 'nov', Dec: 'dic', Milan: 'Milano' };
   EN['meta.title'] = document.title;
   const desc = document.querySelector('meta[name="description"]');
@@ -155,7 +151,6 @@ window.I18N_IT = {
       const v = dict[n.dataset.i18n];
       if (v !== undefined) n.innerHTML = v;
     });
-    alts.forEach(([n, en]) => { n.alt = lang === 'it' ? window.I18N_IT[n.dataset.i18nAlt] || en : en; });
     metas.forEach(([n, en]) => {
       n.innerHTML = lang === 'it' ? en.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept|Oct|Nov|Dec|Milan)\b/g, m => MONTHS[m]) : en;
     });

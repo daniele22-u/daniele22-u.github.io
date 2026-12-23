@@ -240,16 +240,11 @@ img { max-width: 100%; display: block; }
 
 /* ============ ABOUT ============ */
 .about {
-  display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); align-items: end;
+  display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); align-items: start;
   padding: 128px var(--edge);
 }
-.portrait { margin: 0; }
-.portrait-frame { position: relative; overflow: hidden; aspect-ratio: 4 / 5; }
-.portrait img { width: 100%; height: 100%; object-fit: cover; }
-.strip { position: absolute; left: 0; right: 0; background-size: 100% auto; will-change: transform; }
-.portrait figcaption { margin-top: 12px; color: var(--fg-dim); }
 .about-body p { margin: 24px 0 0; max-width: 34em; font-size: 22px; }
-.about-body h2 + p { margin-top: 40px; font-size: clamp(26px, 2.5vw, 38px); line-height: 1.24; max-width: 24em; }
+.about-body p:first-child { margin-top: 0; font-size: clamp(26px, 2.5vw, 38px); line-height: 1.24; max-width: 24em; }
 
 /* ============ WORK: una riga per canale ============ */
 .work { padding: 0 var(--edge) 128px; }
@@ -518,7 +513,6 @@ img { max-width: 100%; display: block; }
   .hero-lead { font-size: 27px; }
   .actions .btn { flex: 1; justify-content: center; padding: 0 12px; }
   .about { grid-template-columns: 1fr; padding: 80px var(--edge); }
-  .about-body { order: -1; }
   .about-body p { font-size: 20px; }
   .work, .skills, .path { padding-bottom: 80px; }
   .montage, .spectrum, .tl-scroll { margin-top: 32px; }

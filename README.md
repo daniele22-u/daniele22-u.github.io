@@ -19,7 +19,6 @@ main.js               canvas drawings: hero trial averaging, timeline, project w
 assets/
   og.png              1200×630 link-preview card (LinkedIn, WhatsApp, …)
   fonts/              self-hosted woff2 fonts + SIL OFL licences (no Google Fonts)
-  img/                portrait used in About
   js/home.js          home page motion (Motion + anime.js), skills spectrum
   js/vendor/          Motion and anime.js, self-hosted ES modules (MIT, see LICENSES.txt)
   js/count.js         GoatCounter script, served locally
