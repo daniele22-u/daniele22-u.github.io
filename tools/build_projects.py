@@ -20,7 +20,7 @@ TEAM_GF = [("Gabriele Carta", GC), ("Filippo Saccomano", FS)]
 # Ogni sezione: (titolo_en, titolo_it, html_en, html_it)
 PROJECTS = [
     dict(
-        slug="thesis", wave="gnn", ch="CH-01", label=("MSC THESIS", "TESI MAGISTRALE"),
+        slug="thesis", wave="gnn", ch="CH-01", label=("MSc thesis", "Tesi magistrale"),
         title=("Imagined speech decoding with graph & hypergraph neural networks",
                "Decodifica dell’imagined speech con graph & hypergraph neural network"),
         meta=("Master’s thesis · Politecnico di Milano · Nov 2025 – Oct 2026",
@@ -42,7 +42,7 @@ PROJECTS = [
         ],
     ),
     dict(
-        slug="icu", wave="icu", ch="CH-02", label=("CLINICAL ML", "ML CLINICO"),
+        slug="icu", wave="icu", ch="CH-02", label=("Clinical ML", "ML clinico"),
         title=("ICU mortality prediction", "Predizione della mortalità in terapia intensiva"),
         meta=("Smart Hospital course · Politecnico di Milano · Mar – Jun 2026",
               "Corso Smart Hospital · Politecnico di Milano · mar – giu 2026"),
@@ -75,7 +75,7 @@ PROJECTS = [
         ],
     ),
     dict(
-        slug="marine-litter", wave="sea", ch="CH-04", label=("ENVIRONMENT", "AMBIENTE"),
+        slug="marine-litter", wave="sea", ch="CH-04", label=("Environment", "Ambiente"),
         title=("Marine litter hazard assessment — Sardinia", "Rischio da rifiuti marini — Sardegna"),
         meta=("Human Health & Environment · Data Science Laboratory · Politecnico di Milano · Apr – Jun 2026",
               "Human Health & Environment · Data Science Laboratory · Politecnico di Milano · apr – giu 2026"),
@@ -104,7 +104,7 @@ PROJECTS = [
         ],
     ),
     dict(
-        slug="telemedicine", wave="nda", ch="CH-03", label=("INDUSTRY", "AZIENDA"),
+        slug="telemedicine", wave="nda", ch="CH-03", label=("Industry", "Azienda"),
         title=("Telemedicine algorithm", "Algoritmo per la telemedicina"),
         meta=("Capstone project · SXT S.r.l. – Telemedicine Systems · Milan · Sept 2025 – Feb 2026",
               "Progetto capstone · SXT S.r.l. – Telemedicine Systems · Milano · set 2025 – feb 2026"),
@@ -122,7 +122,7 @@ PROJECTS = [
         ],
     ),
     dict(
-        slug="narcolepsy", wave="sleep", ch="CH-06", label=("CLINICAL SW", "SOFTWARE CLINICO"),
+        slug="narcolepsy", wave="sleep", ch="CH-06", label=("Clinical software", "Software clinico"),
         title=("Narcolepsy event monitoring", "Monitoraggio degli eventi di narcolessia"),
         meta=("Course project · Politecnico di Milano · Apr – Jun 2025",
               "Progetto di corso · Politecnico di Milano · apr – giu 2025"),
@@ -162,7 +162,7 @@ PROJECTS = [
         ],
     ),
     dict(
-        slug="brain-lesion-segmentation", wave="mri", ch="CH-07", label=("IMAGING", "IMAGING"),
+        slug="brain-lesion-segmentation", wave="mri", ch="CH-07", label=("Imaging", "Imaging"),
         title=("Brain lesion segmentation (MRI)", "Segmentazione di lesioni cerebrali (MRI)"),
         meta=("Course project · Politecnico di Milano · Dec 2024 – Feb 2025",
               "Progetto di corso · Politecnico di Milano · dic 2024 – feb 2025"),
@@ -181,7 +181,7 @@ PROJECTS = [
         ],
     ),
     dict(
-        slug="vr-balance", wave="cop", ch="CH-08", label=("BIOMECHANICS", "BIOMECCANICA"),
+        slug="vr-balance", wave="cop", ch="CH-08", label=("Biomechanics", "Biomeccanica"),
         title=("Virtual reality & human balance", "Realtà virtuale & equilibrio"),
         meta=("Bachelor’s thesis · Erasmus at Łódź University of Technology · Feb – Jul 2024",
               "Tesi triennale · Erasmus alla Łódź University of Technology · feb – lug 2024"),
@@ -223,12 +223,12 @@ def page(p, prev_p, next_p):
         links = f'<div class="pj-links">{items}</div>'
     stack = f'<p class="pj-meta mono">{esc(p["stack"])}</p>' if p["stack"] else ""
     secs = "".join(
-        f'<section class="pj-sec"><h2 class="mono">// {bi(esc(hen), esc(hit))}</h2>'
+        f'<section class="pj-sec"><h2>{bi(esc(hen), esc(hit))}</h2>'
         f'<div lang="en">{ben}</div><div lang="it">{bit}</div></section>'
         for hen, hit, ben, bit in p["sections"])
-    nav = (f'<a class="pj-nav-prev" href="{prev_p["slug"]}.html"><span class="mono">← {prev_p["ch"]}</span>'
+    nav = (f'<a class="pj-nav-prev" href="{prev_p["slug"]}.html"><span class="mono">← <span lang="en">Previous</span><span lang="it">Precedente</span></span>'
            f'{bi(esc(prev_p["title"][0]), esc(prev_p["title"][1]))}</a>'
-           f'<a class="pj-nav-next" href="{next_p["slug"]}.html"><span class="mono">{next_p["ch"]} →</span>'
+           f'<a class="pj-nav-next" href="{next_p["slug"]}.html"><span class="mono"><span lang="en">Next</span><span lang="it">Successivo</span> →</span>'
            f'{bi(esc(next_p["title"][0]), esc(next_p["title"][1]))}</a>')
     title_en, title_it = p["title"]
     return f'''<!doctype html>
@@ -261,7 +261,7 @@ def page(p, prev_p, next_p):
 <body class="pj-page">
   <header class="pj-bar">
     <a class="pj-back mono" href="../#work">← {bi("All projects", "Tutti i progetti")}</a>
-    <span class="pj-ch mono">{p["ch"]} // {bi(esc(p["label"][0]), esc(p["label"][1]))}</span>
+    <span class="pj-ch mono">{bi(esc(p["label"][0]), esc(p["label"][1]))}</span>
     <span class="pj-tools">
       <button class="pj-lang mono" type="button"><span class="l-en">EN</span> <span class="l-it">IT</span><span class="sr-only"> — switch language / cambia lingua</span></button>
       <button class="theme-toggle pj-theme" type="button" aria-label="Toggle light / dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>

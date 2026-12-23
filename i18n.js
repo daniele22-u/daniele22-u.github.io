@@ -6,43 +6,46 @@ window.I18N_IT = {
   'meta.title': 'Daniele Uras — Ingegnere Biomedico',
   'meta.desc': 'Daniele Uras — Ingegnere biomedico: EEG, elaborazione dei segnali e machine learning. Laurea magistrale al Politecnico di Milano.',
 
-  'tag.1': 'ELABORAZIONE SEGNALI',
-  'tag.3': 'NEUROINGEGNERIA',
 
   'nav.work': 'Progetti',
   'nav.about': 'Chi sono',
   'nav.path': 'Percorso',
   'nav.contact': 'Contatti',
 
-  'status.role': 'Ingegnere biomedico, MSc · Milano',
-  'status.avail': 'Disponibile da nov 2026',
-  'status.cta': 'Scrivimi',
+  'status.avail': 'Disponibile ora',
 
-  'hero.sub': 'Laurea magistrale in Ingegneria Biomedica — Politecnico di Milano · laureato a ott 2026 · 110/110',
+  'hero.lead': 'Parto da registrazioni fisiologiche rumorose e arrivo a modelli che danno loro un senso',
+  'hero.sub': 'Laurea magistrale in Ingegneria Biomedica, Politecnico di Milano<br>Laureato a ottobre 2026, 110/110',
+  'hero.trials': 'Trial mediati',
+  'hero.sim': 'EEG simulato',
+  'hero.work': 'Guarda i progetti',
+
+  'about.alt': 'Daniele Uras in un’aula universitaria, sorride con libri e portatile sotto braccio',
+  'about.cap': 'Laurea, Politecnico di Milano',
 
   'about.p1': 'Sono un ingegnere biomedico e lavoro dove i segnali incontrano il machine learning. Ho fatto la triennale all’Università di Cagliari e mi sono laureato a ottobre 2026 in Ingegneria Biomedica (indirizzo bioinformatica) al Politecnico di Milano, con votazione 110/110.',
   'about.p2': 'Quasi tutto il mio lavoro parte da una registrazione fisiologica rumorosa — un EEG, un flusso di parametri vitali, una pedana di pressione, un volume di risonanza — e finisce con un modello che deve darle un senso. Mi piace seguire tutta la catena: definire il problema, pulire i dati, costruire e validare il modello, fino al momento in cui una pipeline ti dice finalmente qualcosa di vero.',
   'about.p3': 'La mia tesi magistrale riguardava il deep learning per la decodifica EEG. Fuori dal laboratorio sono rappresentante degli studenti dal 2023, prima a Cagliari e poi al PoliMi, perché mi interessa come funziona l’università per chi la vive.',
 
-  'w.thesis.l': 'TESI MAGISTRALE',
+  'w.thesis.l': 'Tesi magistrale',
   'w.thesis.t': 'Decodifica dell’imagined speech con graph &amp; hypergraph neural network',
   'w.thesis.b': 'Tesi magistrale al Politecnico di Milano, a conclusione della laurea. Si può capire quale parola una persona sta pensando in silenzio a partire dal suo EEG? Progetto modelli di deep learning che trattano ogni registrazione come un grafo di elettrodi e imparano end-to-end dal segnale grezzo, con l’obiettivo a lungo termine di un “dizionario neurale” semantico.',
-  'w.thesis.n': '// dettagli dopo la pubblicazione',
+  'w.thesis.n': 'Dettagli dopo la pubblicazione',
 
-  'w.icu.l': 'ML CLINICO',
+  'w.icu.l': 'ML clinico',
   'w.icu.t': 'Predizione della mortalità in terapia intensiva',
   'w.icu.b': 'Una pipeline di predizione clinica su serie temporali di parametri vitali in terapia intensiva: feature engineering, gradient boosting, CNN 1D ed ensemble, analisi per sottogruppi di pazienti e interpretabilità con SHAP.',
 
-  'w.hhe.l': 'AMBIENTE',
+  'w.hhe.l': 'Ambiente',
   'w.hhe.t': 'Valutazione del rischio da rifiuti marini — Sardegna',
   'w.hhe.b': 'Laboratorio Human Health &amp; Environment: sei anni (2018–2023) di monitoraggi su spiagge, rifiuti galleggianti, fondali e microplastiche, puliti e analizzati fino a un indice spaziale di rischio, esplorabile con una dashboard interattiva bilingue su mappa.',
 
-  'w.sxt.l': 'AZIENDA',
+  'w.sxt.l': 'Azienda',
   'w.sxt.t': 'Algoritmo per la telemedicina',
   'w.sxt.b': 'Progetto capstone con SXT, azienda di sistemi per la telemedicina. Ho progettato e sviluppato un algoritmo per la loro piattaforma.',
-  'w.sxt.n': '// coperto da NDA',
+  'w.sxt.n': 'Coperto da NDA',
 
-  'w.narco.l': 'SOFTWARE CLINICO',
+  'w.narco.l': 'Software clinico',
   'w.narco.t': 'Monitoraggio degli eventi di narcolessia',
   'w.narco.b': 'Un’applicazione Python con interfaccia grafica per monitorare e predire gli eventi di narcolessia a partire da respiro, frequenza cardiaca e segnali RR, con flussi di dati strutturati e visualizzazioni.',
 
@@ -55,15 +58,15 @@ window.I18N_IT = {
   'w.with': 'con',
   'w.more': 'Approfondisci',
 
-  'w.mri.l': 'IMAGING',
+  'w.mri.l': 'Imaging',
   'w.mri.t': 'Segmentazione di lesioni cerebrali (MRI)',
   'w.mri.b': 'Modelli di segmentazione per volumi di risonanza T1, validati rispetto ad annotazioni manuali con metriche di sovrapposizione come il coefficiente di Dice.',
 
-  'w.vr.l': 'BIOMECCANICA',
+  'w.vr.l': 'Biomeccanica',
   'w.vr.t': 'Realtà virtuale &amp; equilibrio',
   'w.vr.b': 'Tesi triennale, svolta in Erasmus alla Łódź University of Technology. Ho progettato il protocollo e analizzato come le perturbazioni in realtà virtuale influenzano la postura, a partire da accelerazione, velocità e skewness triassiali misurate su una pedana di pressione.',
 
-  'skills.sub': 'competenze',
+  'skills.sub': 'Competenze',
   'skills.code': 'Programmazione',
   'skills.ml': 'Machine learning',
   'skills.sig': 'Segnali',
@@ -73,8 +76,8 @@ window.I18N_IT = {
   'skills.tools': 'Strumenti',
 
   'path.title': 'Percorso',
-  'path.sub': 'registrazione 2021 → 2026',
-  'path.hint': 'clicca un marker o una barra',
+  'path.swipe': 'Scorri per vedere gli anni precedenti',
+  'path.hint': 'Scegli un marker o una barra',
   'path.lane.edu': 'Formazione',
   'path.lane.res': 'Ricerca',
   'path.lane.work': 'Azienda',
@@ -118,14 +121,14 @@ window.I18N_IT = {
   'path.hhe.d': 'Progetto di laboratorio · apr – giu 2026',
   'path.hhe.x': 'Analisi di dati ambientali e dashboard interattiva con mappe sui rifiuti marini lungo la costa sarda.',
   'path.next.t': 'Disponibile',
-  'path.next.d': 'Da novembre 2026',
+  'path.next.d': 'Da subito',
   'path.next.x': 'Aperto a nuove opportunità ora che mi sono laureato. <a href="#contact">Scrivimi →</a>',
   'path.lang': 'Lingue',
   'path.lang.v': 'Italiano (madrelingua) · Inglese C1, IELTS Academic · Spagnolo A2',
   'path.cert': 'Certificazioni',
 
   'contact.avail': 'Disponibilità',
-  'contact.from': 'Disponibile da novembre 2026',
+  'contact.from': 'Disponibile da subito',
   'contact.where': 'Milano / Remoto / UTC+1',
   'contact.cv': 'Scarica il CV (PDF)',
 
@@ -140,6 +143,7 @@ window.I18N_IT = {
   nodes.forEach(n => { EN[n.dataset.i18n] = n.innerHTML; });
   // righe meta dei progetti: in italiano traduco solo mesi e città
   const metas = [...document.querySelectorAll('.ch-meta')].map(n => [n, n.innerHTML]);
+  const alts = [...document.querySelectorAll('[data-i18n-alt]')].map(n => [n, n.alt]);
   const MONTHS = { Jan: 'gen', Feb: 'feb', Mar: 'mar', Apr: 'apr', May: 'mag', Jun: 'giu', Jul: 'lug', Aug: 'ago', Sept: 'set', Oct: 'ott', Nov: 'nov', Dec: 'dic', Milan: 'Milano' };
   EN['meta.title'] = document.title;
   const desc = document.querySelector('meta[name="description"]');
@@ -151,6 +155,7 @@ window.I18N_IT = {
       const v = dict[n.dataset.i18n];
       if (v !== undefined) n.innerHTML = v;
     });
+    alts.forEach(([n, en]) => { n.alt = lang === 'it' ? window.I18N_IT[n.dataset.i18nAlt] || en : en; });
     metas.forEach(([n, en]) => {
       n.innerHTML = lang === 'it' ? en.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept|Oct|Nov|Dec|Milan)\b/g, m => MONTHS[m]) : en;
     });

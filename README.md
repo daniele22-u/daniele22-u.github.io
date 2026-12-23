@@ -15,13 +15,28 @@ privacy.html          privacy notice (EN/IT)
 robots.txt, sitemap.xml   search-engine basics
 i18n.js               Italian translations + EN/IT switch
 style.css             layout, themes (dark default, light toggle), responsive rules
-main.js               animations: EEG hero, 3D point-cloud head, timeline, project waveforms
+main.js               canvas drawings: hero trial averaging, timeline, project waveforms (also used by project pages)
 assets/
   og.png              1200×630 link-preview card (LinkedIn, WhatsApp, …)
   fonts/              self-hosted woff2 fonts + SIL OFL licences (no Google Fonts)
+  img/                portrait used in About
+  js/home.js          home page motion (Motion + anime.js), skills spectrum
+  js/vendor/          Motion and anime.js, self-hosted ES modules (MIT, see LICENSES.txt)
   js/count.js         GoatCounter script, served locally
   favicon.svg
   Daniele_Uras_CV.pdf
+```
+
+## Motion
+
+The hero is pinned while you scroll: `home.js` passes the scroll progress to `main.js`, which averages simulated trials (n = 1 → 128, noise falls as 1/√n) until the evoked response is clean. With reduced motion on, the final averaged state is shown and nothing is pinned. If `home.js` fails to load, the content stays visible.
+
+To update the libraries, bundle only what is imported in `home.js`:
+
+```bash
+npm i motion animejs esbuild
+echo "export { animate, inView, scroll, hover } from 'motion';" | npx esbuild --bundle --minify --format=esm --outfile=assets/js/vendor/motion.min.js
+echo "export { animate, createTimeline, stagger, splitText, createDrawable } from 'animejs';" | npx esbuild --bundle --minify --format=esm --outfile=assets/js/vendor/anime.min.js
 ```
 
 ## Project pages
